@@ -1,0 +1,52 @@
+<div id="loginFormComponent" *ngIf="session$ | async as session">
+  <fieldset *ngIf="session.loggedIn && session.user; else loginForm">
+    <legend>User Session</legend>
+
+    <div class="flex-row">
+      <div class="flex-cell">Welcome</div>
+      <div class="flex-cell">{{ session.user.username }}</div>
+    </div>
+    <div class="flex-row">
+      <div class="flex-cell">User ID</div>
+      <div class="flex-cell">{{ session.user.id }}</div>
+    </div>
+    <div class="flex-row">
+      <div class="flex-cell"></div>
+      <div class="flex-cell">
+        <input type="submit" value="Logout" (click)="onLogout()" />
+      </div>
+    </div>
+  </fieldset>
+
+  <ng-template #loginForm>
+    <fieldset>
+      <legend>Login form</legend>
+      <form (ngSubmit)="onSubmit()" class="flex-table">
+        <div class="flex-table">
+          <div class="flex-row">
+            <div class="flex-cell">
+              <label for="login_username_UI">Username:</label>
+            </div>
+            <div class="flex-cell">
+              <input id="login_username_UI" type="text" name="username" [(ngModel)]="formData.username" />
+            </div>
+          </div>
+          <div class="flex-row">
+            <div class="flex-cell">
+              <label for="login_password_UI">Password:</label>
+            </div>
+            <div class="flex-cell">
+              <input id="login_password_UI" type="password" name="password" [(ngModel)]="formData.password" />
+            </div>
+          </div>
+          <div class="flex-row">
+            <div class="flex-cell"></div>
+            <div class="flex-cell">
+              <input id="submit_login_UI" type="submit" />
+            </div>
+          </div>
+        </div>
+      </form>
+    </fieldset>
+  </ng-template>
+</div>

@@ -1,0 +1,37 @@
+<div id="registerFormComponent">
+    <fieldset>
+        <legend>Register form</legend>
+        <form (ngSubmit)="onSubmit()" class="flex-table">
+            <div class="flex-table">
+                <div class="flex-row">
+                    <div class="flex-cell"><label for="reg_name">Name:</label></div>
+                    <div class="flex-cell"><input id="reg_name" type="text" name="name" [(ngModel)]="formData.name" /></div>
+                </div>
+                <div class="flex-row">
+                    <div class="flex-cell"><label for="reg_city">City:</label></div>
+                    <div class="flex-cell"><input id="reg_city" type="text" name="city" [(ngModel)]="formData.city" /></div>
+                </div>
+                <div class="flex-row">
+                    <div class="flex-cell"><label for="reg_age">Age:</label></div>
+                    <div class="flex-cell"><input id="reg_age" type="text" name="age" [(ngModel)]="formData.age" /></div>
+                </div>
+                <div class="flex-row">
+                    <div class="flex-cell"><label for="reg_username">Username:</label></div>
+                    <div class="flex-cell"><input id="reg_username" type="text" name="username" [(ngModel)]="formData.username" /></div>
+                </div>
+                <div class="flex-row">
+                    <div class="flex-cell"><label for="reg_password">Password:</label></div>
+                    <div class="flex-cell"><input id="reg_password" type="password" name="password" [(ngModel)]="formData.password" /></div>
+                </div>
+                <div class="flex-row">
+                    <div class="flex-cell"><label for="reg_email">Email:</label></div>
+                    <div class="flex-cell"><input id="reg_email" type="text" name="email" [(ngModel)]="formData.email" /></div>
+                </div>
+                <div class="flex-row">
+                    <div class="flex-cell"></div>
+                    <div class="flex-cell"><input id="submit_register_UI" type="submit" /></div>
+                </div>
+            </div>
+        </form>
+    </fieldset>
+</div>

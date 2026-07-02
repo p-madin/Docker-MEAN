@@ -1,0 +1,66 @@
+
+services:
+  # MongoDB Service
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    command: mongod --quiet
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: adminuser
+      MONGO_INITDB_ROOT_PASSWORD: adminpassword
+    volumes:
+      - mongo-data:/data/db
+      - ./mongodb:/docker-entrypoint-initdb.d/
+    networks:
+      - mean-network
+
+  # Backend Service (Node.js/Express)
+  backend:
+    build: ./backend
+    container_name: backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      # Connection string for the backend to connect to MongoDB.
+      # The hostname is the name of the MongoDB service defined above.
+      - MONGO_URI=mongodb://mongodb:27017/mydatabase
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      # Mount the backend source code for live development.
+      - ./backend:/usr/src/app
+      # Exclude node_modules from being mounted to prevent potential issues.
+      - /usr/src/app/node_modules
+    networks:
+      - mean-network
+    depends_on:
+      - mongodb
+
+  # Frontend Service (Angular)
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "4200:4200"
+    volumes:
+      # Mount the frontend source code for live development (hot-reloading).
+      - ./frontend:/usr/src/app
+      # Exclude node_modules from being mounted.
+      - /usr/src/app/node_modules
+    networks:
+      - mean-network
+    depends_on:
+      - backend
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+
+# Docker Volumes for data persistence
+volumes:
+  mongo-data:
+
+# Custom network for inter-service communication
+networks:
+  mean-network:
+    driver: bridge

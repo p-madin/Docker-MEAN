@@ -1,0 +1,9 @@
+<nav *ngIf="session$ | async as session">
+    <ul class="navbar-list">
+        <li *ngFor="let route of getFilteredRoutes(session.loggedIn)">
+            <a [routerLink]="[route.path]" class="navbar-link">
+                {{ route.label }}
+            </a>
+        </li>
+    </ul>
+</nav>

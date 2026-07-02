@@ -1,0 +1,11 @@
+<div class="App">
+  <header class="App-header">
+    <h1>Angular App with Express Backend</h1>
+    
+    <p *ngIf="greetingLoading">Loading data from server...</p>
+    <p *ngIf="greetingError" style="color: red;">Error: {{ greetingError }}</p>
+    <h2 *ngIf="greetingData">{{ greetingData.message }}</h2>
+    
+    <app-login-form></app-login-form>
+  </header>
+</div>
